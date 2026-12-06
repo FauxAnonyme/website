@@ -1,66 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xml:lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="https://fauxanonyme.net/">
-<title>Faux Anonyme - Software Engineering</title>
+<meta charset="UTF-8" />
+<!-- The CSP hashes below cover the two style blocks and the one script block
+     in this file. If those are edited, the hashes must be recomputed or the
+     style/script will be blocked. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xuoC0RJvYld/5D5yGbOj1JbuG8wWyiZSmbqUGJgA54U='; style-src 'sha256-0zq9ar9aJevZyEdnz1nQhPl266aA1UfH2nvSmuXFLqU=' 'sha256-l801cM2bLNWWniG3Sy1q3DUi6JT4m8+haqDfxH6PwVU='; img-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#111" />
+<meta name="color-scheme" content="dark light" />
+<meta name="description" content="Faux Anonyme engineers software with secure design and privacy-preserving architecture. Source is published by default for all releases." />
+<link rel="canonical" href="https://fauxanonyme.net/" />
+<link rel="icon" id="favicon" href="favicon-dark.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+<title>Faux Anonyme</title>
 <style>
-:root{--bg:#fff;--text:#111;--muted:#555;--border:#ddd}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--text:#eee;--muted:#aaa;--border:#333}}
+:root{color-scheme:dark;--col:1100px;--bg:#111;--text:#eee;--muted:#aaa;--border:#333;--control:#767676}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--text:#111;--muted:#555;--border:#ddd}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:ui-monospace,monospace;color:var(--text);background:var(--bg);line-height:1.6}
-header{border-bottom:2px solid var(--text);padding:24px}
+a{color:inherit}
+header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;border-bottom:2px solid var(--text);padding:24px;padding-inline:max(24px,calc((100% - var(--col))/2 + 24px))}
 h1{font-size:18px;font-weight:600}
 nav{margin-top:8px}
-nav a{margin-right:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a{margin-right:16px;color:var(--muted);text-decoration:none;font-size:14px;display:inline-block;padding-block:1px;margin-block:-1px}
 nav a:hover{color:var(--text)}
-.wrap{max-width:1100px;margin:0 auto;padding:64px 24px}
-.hero h2{font-size:clamp(20px,4.2vw,36px);margin-bottom:12px;white-space:normal}
-.hero p{color:var(--muted)}
-.section{margin:64px 0}
-h3{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:12px;font-size:20px}
+.wrap{max-width:var(--col);margin:0 auto;padding:64px 24px}
+.intro .tagline{font-size:clamp(20px,4.2vw,36px);font-weight:700;margin-bottom:12px}
+section{margin:64px 0}
+h2{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:12px;font-size:20px}
 p{margin-bottom:12px}
-footer{border-top:2px solid var(--text);padding:16px;text-align:center;color:var(--muted);font-size:13px}
+footer{border-top:2px solid var(--text);padding:16px;text-align:center;color:var(--muted);font-size:13px;padding-inline:max(24px,calc((100% - var(--col))/2 + 24px))}
+#theme{font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--control);padding:3px 10px;cursor:pointer;white-space:nowrap}
+#theme:hover{color:var(--text);border-color:var(--text)}
+.intro .sub{color:var(--muted)}
+#theme:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media print{:root{color-scheme:light;--bg:#fff;--text:#111;--muted:#555;--border:#bbb}#theme{display:none}}
 </style>
+<noscript><style>#theme{display:none}</style></noscript>
 </head>
 <body>
 <header>
+<div>
 <h1>Faux Anonyme</h1>
 <nav>
 <a href="#about">About</a>
 <a href="#principles">Principles</a>
-<a href="#work">Approach</a>
+<a href="#approach">Approach</a>
 <a href="#contact">Contact</a>
 </nav>
-</header>
-<div class="wrap">
-<div class="hero">
-<h2>&gt; software development, done obsessively.</h2>
-<p>Solutions built with focus and rigor. For everyone.</p>
 </div>
-<div class="section" id="about">
-<h3>About</h3>
+<button id="theme" type="button">Theme: Dark</button>
+</header>
+<main class="wrap">
+<div class="intro">
+<p class="tagline"><span aria-hidden="true">&gt; </span>software: done obsessively.</p>
+<p class="sub">For everyone, everywhere.</p>
+</div>
+<section id="about" aria-labelledby="about-title">
+<h2 id="about-title">About</h2>
 <p>Faux Anonyme *engineers* software.</p>
 <p>Secure design is our mode; privacy-preserving architecture, our modus.</p>
-<p>Source is published by default for all releases. Open code supports verification and independent review.</p>
-</div>
-<div class="section" id="principles">
-<h3>Principles</h3>
+<p>Source is published by default for all releases, so it can be verified and reviewed independently.</p>
+</section>
+<section id="principles" aria-labelledby="principles-title">
+<h2 id="principles-title">Principles</h2>
+<p>Code is speech.</p>
 <p>Privacy is a human right.</p>
-<p>Code is published, not marketed.</p>
-<p>Radical transparency in design and governance.</p>
+<p>Radical transparency in governance.</p>
 <p>No tracking. No cookies. No third-party requests.</p>
-</div>
-<div class="section" id="work">
-<h3>Approach</h3>
-<p>Discovery → Prototype → Build → Maintain. Documented decisions, code you own.</p>
-</div>
-<div class="section" id="contact">
-<h3>Contact</h3>
+</section>
+<section id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">Approach</h2>
+<p>We keep less data than we need.</p>
+<p>We keep every commitment that we have made.</p>
+<p>Neither claim requires your trust, only your inspection.</p>
+</section>
+<section id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Contact</h2>
 <p>Email: <a href="mailto:inquiries@fauxanonyme.net">inquiries@fauxanonyme.net</a></p>
-</div>
-</div>
-<footer>&copy; 2026 Faux Anonyme LLC<br>Last updated 2026-12-03</footer>
+</section>
+</main>
+<footer>&#169; 2026 Faux Anonyme LLC<br />Last updated 2026-12-05</footer>
+<!-- Theme is not persisted: every load starts dark. Only this page needs it. -->
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById('theme');
+function apply(t){
+root.setAttribute('data-theme',t);
+document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='light'?'#fff':'#111');
+document.getElementById('favicon').setAttribute('href',t==='light'?'favicon-light.svg':'favicon-dark.svg');
+btn.textContent='Theme: '+(t==='light'?'Light':'Dark');
+btn.setAttribute('aria-label','Theme: '+(t==='light'?'Light':'Dark')+'. Activate to switch to '+(t==='light'?'dark':'light')+'.');
+}
+apply('dark');
+btn.addEventListener('click',function(){
+apply(root.getAttribute('data-theme')==='light'?'dark':'light');
+});
+})();
+</script>
 </body>
 </html>
